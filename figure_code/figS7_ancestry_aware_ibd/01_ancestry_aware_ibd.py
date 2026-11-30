@@ -186,13 +186,15 @@ def plot(pops, ratios_for_plot):
     import seaborn as sns
 
     POPS = pops
-    palette = {"EUR": "#1f77b4", "AMR": "#daa520", "AFR": "#7b3f99"}
+    # legend labels written out (one label per ancestry throughout the paper)
+    LABELS = {"EUR": "European", "AMR": "Indigenous", "AFR": "African"}
+    palette = {LABELS["EUR"]: "#1f77b4", LABELS["AMR"]: "#daa520", LABELS["AFR"]: "#7b3f99"}
     data = {}
     for pop in POPS:
         frames = []
         for anc in ANCESTRIES:
             df = pd.DataFrame({"ratio": ratios_for_plot.get((pop, anc), np.array([]))})
-            df["ancestry"] = anc
+            df["ancestry"] = LABELS[anc]
             frames.append(df[["ancestry", "ratio"]])
         data[pop] = pd.concat(frames, ignore_index=True)
 
@@ -204,7 +206,7 @@ def plot(pops, ratios_for_plot):
             data=nz,
             x="ratio",
             hue="ancestry",
-            hue_order=ANCESTRIES,
+            hue_order=[LABELS[a] for a in ANCESTRIES],
             palette=palette,
             bins=60,
             log_scale=(True, False),
@@ -222,6 +224,7 @@ def plot(pops, ratios_for_plot):
         ax.tick_params(axis="both", labelsize=14)
     leg = axes.flat[0].get_legend()
     if leg is not None:
+        leg.set_title("Ancestry")
         plt.setp(leg.get_texts(), fontsize=15)
         plt.setp(leg.get_title(), fontsize=15)
 
