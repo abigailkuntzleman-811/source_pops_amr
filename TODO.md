@@ -33,14 +33,14 @@ Tables: S1 shared vs unique by background, S2 masked regions, S3 unrelated indiv
 ## 3. New analyses and additions
 
 - [x] Reviewer request: shared vs unique archaic ancestry on European vs Indigenous tracts: supplementary Table S1 added with caption (archaic Mb now from the same 100 draws as the percentages; percentages unchanged). All archaic only (joint-caller calls have no Neanderthal/Denisovan label)
-- [ ] Discuss Table S1 in the Results text and write the response to the reviewer (Methods done) (shared ~18-21% vs ~49-53% expected under the shuffled null, all p < 0.001; European-only largest in every population; noisy local ancestry pushes toward the null)
+- [x] Discuss Table S1 in the Results text (done). Still to do: write the response to the reviewer (Methods done) (shared ~18-21% vs ~49-53% expected under the shuffled null, all p < 0.001; European-only largest in every population; noisy local ancestry pushes toward the null)
 - [x] Add the UpSet plot to the paper (combined A Neanderthal, B Denisovan, C all; `upset_combined.png`)
-- [ ] Discuss the UpSet figure (S2) in the Results text (Methods done)
+- [x] Discuss the UpSet figure (S2) in the Results text (Methods done)
 - [x] Supplementary table of masked pileup regions (12 regions, 30.8 Mb; `hapIBD_calls/04_masked_regions_table.py` writes CSV and LaTeX)
 
 ## 4. Results and interpretation (after figures are final)
 
-- [ ] Fig 2: interpretation; in the new figure PEL's EUR and AMR curves end nearly equal and PEL's AMR curve is above its EUR curve for most of the range
+- [x] Fig 2: interpretation; in the new figure PEL's EUR and AMR curves end nearly equal and PEL's AMR curve is above its EUR curve for most of the range
 - [ ] Fig 4 and abstract: after masking, MXL is weakly positive (rho 0.26) and PEL shows no relationship (rho -0.07); the abstract and Results (caption done) say no correlation for MXL and a weak negative trend for PEL
 - [ ] Fig 4 storyline: PUR and MXL now have the same rho (0.26, p = 0.007 and 0.038); only CLM is strongly positive (0.77). The "CLM and PUR positive vs MXL and PEL not" contrast (abstract, Results, Discussion) needs rethinking: the split is now CLM vs the rest
 - [ ] Fig 6 / S11 framing: the multiple-donor simulations are framed as explaining MXL's lack of a positive correlation; revisit now that MXL is weakly positive. New Fig 6 mean slopes over 1000 replicates (+- SE): standard 0.35 +- 0.07, one donor 5.73 +- 0.09, two donors 2.67 +- 0.08, six donors 0.71 +- 0.07. Note: simulated IBD is a total over the 99 other haploid samples, not IBD_bar_i, so these slopes are not on the same scale as the real-data slopes in Fig 4 (do not compare them directly). Single replicates are noisy (slope SD 2.1-2.8, pooled R2 < 0.08), worth a clause in the caption
