@@ -116,3 +116,18 @@ Referee 2
 - [ ] Population descriptors per the Coriell guidance (e.g. MXL "Mexican Ancestry in Los Angeles", not "Mexicans"); affects Table 1, Table S1, Results text
 - [x] Full population descriptors in figure captions: defined in Methods (Data); Figs 2 and 3 spell them out; other captions point to Methods
 - [ ] Response letter: replace all *** placeholders; the "Notes to the reviewers about updated plots" should also mention masking, the KING set and the reruns
+
+## 9. Consistency fixes in main.tex (found Nov 30, outside the Discussion)
+
+- [ ] Delete the duplicated old S10 paragraph (line ~201, ends "consistent with a bottleneck post-admixture"); keep the newer one (~203)
+- [ ] Abstract: correlations now strong CLM, weak MXL and PUR, none PEL; add the bottleneck around/after admixture finding; use 1000 Genomes descriptors instead of "Mexicans", "Peruvians"
+- [ ] S10 Methods formula: replace the per-pair ratio with the pooled sum over pairs (zero-IBD pairs included, 1,000 bootstrap resamples of individuals); delete "Pairs with no shared continental ancestry were removed" and "exclude pairs with 0 IBD"
+- [ ] Fig 2 caption says European > Indigenous "for all populations" at the highest sample size; Results says PEL approximately equal. Make the caption match the text
+- [ ] Heading "Identity-by-descent varies in admixed American populations and across continental segments": drop "and across continental segments" (S10 moved to the next section)
+- [ ] IBD defined three times with two spellings ("identical-by-descent" in Intro twice, "identity-by-descent" in Results); define once in the Intro as identity-by-descent
+- [ ] Same wording for the bottleneck around admixture: line ~174 "bottleneck in the admixed American populations post-admixture" vs line ~203 "small founding population around or after the time of admixture"
+- [ ] Intro: stray period before citation "archaic ancestry. \cite{impact_admix_kelsey, JANnet}"
+- [ ] Author block: stray } after Ramachandran (before Huerta-Sanchez)
+- [ ] Intro last paragraph: "bottlenecks ... influences" -> influence; "ancestry-specific IBD sharing" -> the correlation between European ancestry and IBD
+- [ ] SmartPCA Methods: PEL = 160 haplotypes, but 89 targets x 2 - 17 = 161 (every other population is exactly 2 x individuals); check with Jazeps or the PCA input
+- [ ] Data section: "Southern Han Chinese (CHS)" missing ", China"
