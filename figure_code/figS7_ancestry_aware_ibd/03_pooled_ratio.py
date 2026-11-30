@@ -10,10 +10,13 @@ i.e. the fraction of all shared ancestry-a sequence (in bp) that is covered by
 IBD. Pooling weights every bp equally, so pairs sharing only a little of one
 ancestry (often African) cannot produce large, unstable ratios.
 
-Panel A: pooled_a for each population (log scale).
-Panel B: pooled_a divided by the same quantity for all three ancestries
-         together. 1 = that ancestry carries IBD in proportion to how much of
-         it the pairs share; above 1 = more IBD than expected on that ancestry.
+Plotted for each population (log scale). Compare populations for a given
+ancestry only. Do not compare ancestries within a population: IBD segments are
+inherited from one ancestor and so always land on matching ancestry
+(probability ~ p_a), while background sharing of ancestry a scales with p_a^2,
+so the ratio is inflated roughly as 1/p_a for an ancestry that is rare in the
+population. The CSV still has the within-population "relative" columns, for
+reference only.
 
 95% intervals: 1,000 bootstrap resamples of individuals (pairs that share an
 individual are not independent, so individuals, not pairs, are resampled).
@@ -96,25 +99,20 @@ def main():
     with pd.option_context("display.float_format", "{:.3g}".format):
         print(table.to_string(index=False))
 
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(13, 5.5))
+    fig, ax = plt.subplots(figsize=(7.5, 5.5))
     x = np.arange(len(POPS))
     for k, a in enumerate(ANCESTRIES):
         t = table[table["ancestry"] == a].set_index("pop").loc[POPS]
-        xs = x + (k - 1) * 0.22
-        for ax, col in ((ax_a, "pooled"), (ax_b, "relative")):
-            ax.errorbar(xs, t[col], yerr=[t[col] - t[f"{col}_lo"], t[f"{col}_hi"] - t[col]],
-                        fmt="o", ms=9, capsize=4, color=COLORS[a], label=LABELS[a])
-    ax_a.set_yscale("log")
-    ax_a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{100 * v:g}%"))
-    ax_a.set_ylabel("Shared ancestry covered by IBD", fontsize=15)
-    ax_b.axhline(1, color="grey", linestyle="--", linewidth=1)
-    ax_b.set_ylabel("Relative to all ancestries", fontsize=15)
-    for ax, letter in ((ax_a, "A"), (ax_b, "B")):
-        ax.set_xticks(x)
-        ax.set_xticklabels(POPS, fontsize=15)
-        ax.tick_params(axis="y", labelsize=12)
-        ax.text(-0.12, 1.03, letter, transform=ax.transAxes, fontsize=20, fontweight="bold")
-    ax_a.legend(title="Ancestry", fontsize=12, title_fontsize=12)
+        ax.errorbar(x + (k - 1) * 0.22, t["pooled"],
+                    yerr=[t["pooled"] - t["pooled_lo"], t["pooled_hi"] - t["pooled"]],
+                    fmt="o", ms=9, capsize=4, color=COLORS[a], label=LABELS[a])
+    ax.set_yscale("log")
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{100 * v:g}%"))
+    ax.set_ylabel("Shared ancestry covered by IBD", fontsize=15)
+    ax.set_xticks(x)
+    ax.set_xticklabels(POPS, fontsize=15)
+    ax.tick_params(axis="y", labelsize=12)
+    ax.legend(title="Ancestry", fontsize=12, title_fontsize=12)
     fig.tight_layout()
     FIGURE_DIR.mkdir(parents=True, exist_ok=True)
     out = FIGURE_DIR / "ancestry_aware_ibd_pooled.png"
