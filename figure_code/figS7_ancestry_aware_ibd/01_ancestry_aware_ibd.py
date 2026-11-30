@@ -211,7 +211,7 @@ def plot(pops, ratios_for_plot):
             element="step",
             fill=False,
             linewidth=1.5,
-            stat="density",
+            stat="probability",  # proportion of that ancestry's pairs in each bin
             common_norm=False,
             ax=ax,
             legend=(ax is axes.flat[0]),
@@ -226,7 +226,7 @@ def plot(pops, ratios_for_plot):
         plt.setp(leg.get_title(), fontsize=15)
 
     fig.supxlabel("Proportion of shared ancestry between a haplotype pair that is IBD (bp)", fontsize=17)
-    fig.supylabel("Density", fontsize=17)
+    fig.supylabel("Proportion of pairs", fontsize=17)
     fig.tight_layout()
     out = FIGURE_DIR / "ancestry_aware_ibd_ratios.png"
     fig.savefig(out, dpi=200, bbox_inches="tight")
