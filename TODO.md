@@ -101,6 +101,8 @@ Referee 1
 - [ ] Fig 5 font size (Jazeps; or say in the response that it was left as is)
 
 Referee 2
+- [ ] Discussion (reviewer): the source-population argument focuses on the European source; say what is expected for the African and Indigenous sources (e.g. bottlenecked Indigenous founders would also inflate IBD, consistent with the S10 excess on all ancestries)
+- [ ] Single-donor IBD boxplots (`figure_code/fig6/05_sim_ibd_per_pair_donor.py`, S7 redrawn with the S11 donor simulations): run, then decide whether to include. Expectation is only that donor-model admixed populations rise above IBS (10% donor size is arbitrary)
 - [ ] Sex-biased admixture not modelled: response undecided; at minimum say it is outside scope and why
 - [ ] Bottlenecks in the Americas not evaluated: response undecided. S10 result (excess IBD on all ancestries in CLM/PUR) is relevant evidence; use it in the response and Discussion
 - [ ] Simulated IBD boxplots (now S7) questions: similarity across populations expected?, within-population variance, significance (done: Wilcoxon + Holm in caption), what each point is (done in caption). Still need the explanation of similarity and variance, and the response (currently ***TODO***)
