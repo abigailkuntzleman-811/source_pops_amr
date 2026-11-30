@@ -2,8 +2,8 @@
 
 
 Grouped by kind of work. Figures come first because the text depends on them.
-Figure numbers follow the current manuscript: S1 demographic models, S2 HMMix
-recovered, S3 UpSet, S4 simulated recovered, S5 IBD segment lengths, S6 real IBD
+Figure numbers follow the current manuscript: S1 demographic models, S2 UpSet,
+S3 HMMix recovered, S4 simulated recovered, S5 IBD segment lengths, S6 real IBD
 boxplots, S7 simulated IBD boxplots, S8 Indigenous ancestry vs IBD, S9 African
 ancestry vs IBD, S10 ancestry-aware IBD ratios, S11 simulated donor vs standard.
 Tables: S1 shared vs unique by background, S2 masked regions, S3 unrelated individuals.
@@ -35,7 +35,7 @@ Tables: S1 shared vs unique by background, S2 masked regions, S3 unrelated indiv
 - [x] Reviewer request: shared vs unique archaic ancestry on European vs Indigenous tracts: supplementary Table S1 added with caption (archaic Mb now from the same 100 draws as the percentages; percentages unchanged). All archaic only (joint-caller calls have no Neanderthal/Denisovan label)
 - [ ] Discuss Table S1 in the Results text and write the response to the reviewer (Methods done) (shared ~18-21% vs ~49-53% expected under the shuffled null, all p < 0.001; European-only largest in every population; noisy local ancestry pushes toward the null)
 - [x] Add the UpSet plot to the paper (combined A Neanderthal, B Denisovan, C all; `upset_combined.png`)
-- [ ] Discuss the UpSet figure (S3) in the Results text (Methods done)
+- [ ] Discuss the UpSet figure (S2) in the Results text (Methods done)
 - [x] Supplementary table of masked pileup regions (12 regions, 30.8 Mb; `hapIBD_calls/04_masked_regions_table.py` writes CSV and LaTeX)
 
 ## 4. Results and interpretation (after figures are final)
@@ -104,7 +104,7 @@ Referee 2
 - [ ] Sex-biased admixture not modelled: response undecided; at minimum say it is outside scope and why
 - [ ] Bottlenecks in the Americas not evaluated: response undecided. S10 result (excess IBD on all ancestries in CLM/PUR) is relevant evidence; use it in the response and Discussion
 - [ ] Simulated IBD boxplots (now S7) questions: similarity across populations expected?, within-population variance, significance (done: Wilcoxon + Holm in caption), what each point is (done in caption). Still need the explanation of similarity and variance, and the response (currently ***TODO***)
-- [ ] Shared/unique across populations (UpSet, S3) and across ancestry backgrounds (Table S1): done; write the responses (currently notes)
+- [ ] Shared/unique across populations (UpSet, S2) and across ancestry backgrounds (Table S1): done; write the responses (currently notes)
 - [ ] Code availability: add a data/code availability statement with the GitHub link; response currently "working on this"
 - [ ] Genome build, masks, maps (LD-based), post hoc filtering: done in Methods; write the response
 - [ ] Unadmixed PEL selection: done (citation from Jazeps); write the response
