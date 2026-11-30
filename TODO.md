@@ -55,8 +55,10 @@ unique by background, S2 masked regions, S3 unrelated individuals.
 - [ ] S9 caption: nearly done (example now 53.4%, letters dropped, non-zero pairs, axes). Left: decide whether to switch the y axis to proportion of pairs per bin (`stat="probability"`, same shapes, easier caption) or keep density per log10 unit; fix `log$_10$` -> `log$_{10}$`; move the no-IBD-anywhere sentence next to the table sentence
 - [ ] S9 Results: the EUR < AMR < AFR gradient in pairs with no IBD is gone (now within 1-3 points in every population); "shared African ancestry contains fewer IBD segments more often" still holds but only slightly. Higher EUR ratio in CLM/PUR than MXL/PEL still holds (mean 0.0017-0.0021 vs 0.00016-0.00017)
 - [ ] S9: pairs with zero IBD on shared ancestry are almost all pairs with no IBD anywhere (no IBD anywhere / EUR / AMR / AFR: CLM 53.2 / 53.4 / 53.4 / 55.4%, MXL 92.1 / 92.6 / 92.2 / 93.5%, PEL 92.1 / 93.5 / 92.1 / 95.1%, PUR 32.8 / 33.2 / 33.2 / 35.0%), so the zero fractions reflect overall IBD sharing, not ancestry; the non-zero ratio histogram is the ancestry comparison. (S9 checked: 30 pairs each in CLM/MXL/PEL recomputed by hand match exactly; same pairs as Fig 3.)
+- [ ] S9 key result (numbers from Nov 30): CLM and PUR have more IBD than MXL and PEL on every ancestry, not specifically European. Pairs with any IBD: CLM 45-47%, PUR 65-67%, MXL 7-8%, PEL 5-8% (same across ancestries). Median non-zero ratio, EUR / AMR / AFR (x10^-3): CLM 2.6 / 2.7 / 4.7, PUR 2.3 / 4.5 / 3.0, MXL 1.0 / 1.1 / 2.3, PEL 0.8 / 0.8 / 2.6. So S9 does not support a European-specific excess; consistent with a population-wide (post-admixture) effect in CLM/PUR, which bears on Referee 2's 'bottlenecks in the Americas' point. Reframe S9 Results and Discussion; note LAI noise biases toward no ancestry difference
 - [ ] S9 Discussion: "CLM and PUR distribution is bimodal ... wider distribution for MXL" is not visible in the new figure
 - [ ] S9 / limitations: the joint-caller local ancestry switches every few 300-SNP windows (~1,350 switches per haplotype on chr10 vs ~10-30 expected), so ancestry at a given position on a given haplotype is noisy; affects S9 most (and Fig 2 / reviewer analysis), not ancestry proportions
+- [ ] S5 Results: text says only "CLM and PUR have slightly more elevated levels of IBD than MXL and PEL"; add the test result (all four admixed populations > IBS: CLM, PUR p < 0.001; MXL p = 0.004; PEL p = 0.006, Holm)
 - [ ] Results on S6 (standard model does not reproduce real IBD differences) and on simulated PEL in S10, once reruns are in
 
 ## 5. Methods and captions
@@ -85,3 +87,28 @@ unique by background, S2 masked regions, S3 unrelated individuals.
 - [ ] Decide on the `fig6` branch (its tract-overlap fix is now in main; its IBD code uses the old method)
 - [ ] Remove the stray folder named `$HOME` in the repo on Oscar: `rm -r '$HOME'` (single quotes)
 - [ ] Move the April lowercase `*_only_eur_/amr_archaic_recovered.txt` files out of `recovered_archaic_by_admix_prop`
+
+## 8. Reviewer comments still open (response letter + text)
+
+Referee 1
+- [ ] IBD segment-length distribution and minimum length: response says "We include a distribution of IBD segments ***todo***". Needs a supplementary figure or summary (length distribution of masked segments per population) and a sentence framing IBD timescale (>= 2 cM, recent generations, may reflect post-admixture processes)
+- [ ] PEL is both an analysed population and the Indigenous reference (33 reference / 89 targets), and IBS is the European reference and the proxy source: add a couple of lines in Methods/Discussion; response still says "Need to ask Jazeps"
+- [ ] European-only PCA limits (chromosome 1 only, masking affects dispersion, projection): soften the Results/Discussion claim that PCA shows MXL/PEL have more diverse European sources; write response
+- [ ] "European populations carry a more diverse set of archaic segments than Indigenous populations" is still in the Discussion; soften as promised in the response
+- [ ] African "largely unrelated or separated from relatives": check the Discussion wording is softened to match the response
+- [ ] Correlation as evidence of source relatedness: alternatives (recent structure, assortative mating, admixture timing, continued gene flow) in the Discussion; check it is done (response says "expand on the conclusion")
+- [ ] Minor: one label for Indigenous American ancestry everywhere (text, captions; figure legends say AMR in S9, Fig 2); affiliation numbers (three are numbered 2 in main.tex) and countries; "Colombians from Medellin, Colombia" spelling; "analyses.."; reference 31 "Identity-by-Descent"; "individuals(Figure S7)" spacing; "within-popuation" (gone from the new Fig 3)
+- [ ] Fig 5 font size (Jazeps; or say in the response that it was left as is)
+
+Referee 2
+- [ ] Sex-biased admixture not modelled: response undecided; at minimum say it is outside scope and why
+- [ ] Bottlenecks in the Americas not evaluated: response undecided. S9 result (excess IBD on all ancestries in CLM/PUR) is relevant evidence; use it in the response and Discussion
+- [ ] Simulated IBD boxplots (now S6) questions: similarity across populations expected?, within-population variance, significance (done: Wilcoxon + Holm in caption), what each point is (done in caption). Still need the explanation of similarity and variance, and the response (currently ***TODO***)
+- [ ] Shared/unique across populations (UpSet, S3) and across ancestry backgrounds (Table S1): done; write the responses (currently notes)
+- [ ] Code availability: add a data/code availability statement with the GitHub link; response currently "working on this"
+- [ ] Genome build, masks, maps (LD-based), post hoc filtering: done in Methods; write the response
+- [ ] Unadmixed PEL selection: done (citation from Jazeps); write the response
+- [ ] One abbreviation for the 1000 Genomes Project throughout; define all abbreviations at first use
+- [ ] Population descriptors per the Coriell guidance (e.g. MXL "Mexican Ancestry in Los Angeles", not "Mexicans"); affects Table 1, Table S1, Results text
+- [ ] Full population descriptors in figure captions (or point to Table S3 with full names)
+- [ ] Response letter: replace all *** placeholders; the "Notes to the reviewers about updated plots" should also mention masking, the KING set and the reruns
