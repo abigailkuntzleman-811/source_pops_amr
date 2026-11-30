@@ -3,32 +3,32 @@
 
 Grouped by kind of work. Figures come first because the text depends on them.
 Figure numbers follow the current manuscript: S1 demographic models, S2 HMMix
-recovered, S3 UpSet, S4 simulated recovered, S5 real IBD boxplots, S6 simulated
-IBD boxplots, S7 Indigenous ancestry vs IBD, S8 African ancestry vs IBD, S9
-ancestry-aware IBD ratios, S10 simulated donor vs standard. Tables: S1 shared vs
-unique by background, S2 masked regions, S3 unrelated individuals.
+recovered, S3 UpSet, S4 simulated recovered, S5 real IBD boxplots, S6 IBD segment
+lengths, S7 simulated IBD boxplots, S8 Indigenous ancestry vs IBD, S9 African
+ancestry vs IBD, S10 ancestry-aware IBD ratios, S11 simulated donor vs standard.
+Tables: S1 shared vs unique by background, S2 masked regions, S3 unrelated individuals.
 
 ## 1. Regenerate figures
 
 - [x] Fig 2: recovered archaic ancestry from EUR/AMR tracts with the new joint-caller LAI calls (already in Overleaf)
 - [x] Mask IBD pileups in the hap-ibd output (`hapIBD_calls/03_mask_pileups.py`; 12 regions, 30.8 Mb)
-- [x] Fig 4, S7, S8: rerun with masked IBD, KING unrelated set and new LAI calls, and upload to Overleaf
-- [x] S6: simulated IBD per pair with the corrected (joined) IBD (`figure_code/fig6/03_plot_sim_ibd_per_pair.py`), and upload to Overleaf
+- [x] Fig 4, S8, S9: rerun with masked IBD, KING unrelated set and new LAI calls, and upload to Overleaf
+- [x] S7: simulated IBD per pair with the corrected (joined) IBD (`figure_code/fig6/03_plot_sim_ibd_per_pair.py`), and upload to Overleaf
 - [x] Fig 3: rerun with masked IBD and KING unrelated set, and upload to Overleaf
-- [x] S9: run `figure_code/figS7_ancestry_aware_ibd/01_ancestry_aware_ibd.py` (masked IBD, new LAI, KING set), new table, and upload to Overleaf
+- [x] S10: run `figure_code/figS7_ancestry_aware_ibd/01_ancestry_aware_ibd.py` (masked IBD, new LAI, KING set), new table, and upload to Overleaf
 - [x] S5: masked IBD and KING unrelated set (`figure_code/figS4_ibd_boxplots/01_plot_real_ibd_per_pair.py`), new table, and upload to Overleaf
-- [x] Fig 6 and S10: rerun with the repo scripts (IBD fix, tract-overlap fix, 1000 replicates) and upload to Overleaf
-- [x] Upload the remaining regenerated figures to Overleaf (Fig 6, S10)
+- [x] Fig 6 and S11: rerun with the repo scripts (IBD fix, tract-overlap fix, 1000 replicates) and upload to Overleaf
+- [x] Upload the remaining regenerated figures to Overleaf (Fig 6, S11)
 - [x] Fig 6: bigger, legend inside upper left, y axis from 1, new y label; uploaded
 - [x] S4: recomputed over 1000 replicates; uploaded
 - [x] Fig 1 drawn from code as published (A Neanderthal, B Denisovan; numbers identical to the notebook)
-- [x] Style pass: larger axis labels and text on Fig 1, 2, 3, 6, S4, S5, S6, S9, S10; "per pair" lower case; scientific-notation axes on Fig 1, 3, S4
+- [x] Style pass: larger axis labels and text on Fig 1, 2, 3, 6, S4, S5, S7, S10, S11; "per pair" lower case; scientific-notation axes on Fig 1, 3, S4
 
 ## 2. Statistics
 
-- [x] S5 and S6 statistics redone and in the captions (S5: bootstrap over individuals; S6: one value per replicate, Wilcoxon signed-rank vs IBS from the same replicate; both Holm-corrected; `figS4_ibd_boxplots/02_stats.py`, `fig6/04_sim_ibd_stats.py`)
-- [x] S10: rerun with the new band (mean of the 1,000 per-replicate lines +- 95% CI across replicates; previously the CI of one regression on all samples pooled) and re-upload to Overleaf; caption: band = 95% CI across 1,000 replicates; test compares per-replicate slopes (Welch); call the differences differences in slope (cM per 50 Mb per unit EUR proportion), not "inflation of IBD"; PEL donor slope is flat (0.09)
-- [x] S10 caption/Results: report the replicate-paired p for the slope difference (not the pooled interaction p), and the slopes themselves (e.g. PUR donor 7.93 vs standard 2.99 cM; with 1000 replicates any real difference gives a tiny p)
+- [x] S5 and S7 statistics redone and in the captions (S5: bootstrap over individuals; S7: one value per replicate, Wilcoxon signed-rank vs IBS from the same replicate; both Holm-corrected; `figS4_ibd_boxplots/02_stats.py`, `fig6/04_sim_ibd_stats.py`)
+- [x] S11: rerun with the new band (mean of the 1,000 per-replicate lines +- 95% CI across replicates; previously the CI of one regression on all samples pooled) and re-upload to Overleaf; caption: band = 95% CI across 1,000 replicates; test compares per-replicate slopes (Welch); call the differences differences in slope (cM per 50 Mb per unit EUR proportion), not "inflation of IBD"; PEL donor slope is flat (0.09)
+- [x] S11 caption/Results: report the replicate-paired p for the slope difference (not the pooled interaction p), and the slopes themselves (e.g. PUR donor 7.93 vs standard 2.99 cM; with 1000 replicates any real difference gives a tiny p)
 
 ## 3. New analyses and additions
 
@@ -43,36 +43,36 @@ unique by background, S2 masked regions, S3 unrelated individuals.
 - [ ] Fig 2: interpretation; in the new figure PEL's EUR and AMR curves end nearly equal and PEL's AMR curve is above its EUR curve for most of the range
 - [ ] Fig 4 and abstract: after masking, MXL is weakly positive (rho 0.26) and PEL shows no relationship (rho -0.07); the abstract and Results (caption done) say no correlation for MXL and a weak negative trend for PEL
 - [ ] Fig 4 storyline: PUR and MXL now have the same rho (0.26, p = 0.007 and 0.038); only CLM is strongly positive (0.77). The "CLM and PUR positive vs MXL and PEL not" contrast (abstract, Results, Discussion) needs rethinking: the split is now CLM vs the rest
-- [ ] Fig 6 / S10 framing: the multiple-donor simulations are framed as explaining MXL's lack of a positive correlation; revisit now that MXL is weakly positive. New Fig 6 mean slopes over 1000 replicates (+- SE): standard 0.35 +- 0.07, one donor 5.73 +- 0.09, two donors 2.67 +- 0.08, six donors 0.71 +- 0.07. Note: simulated IBD is a total over the 99 other haploid samples, not IBD_bar_i, so these slopes are not on the same scale as the real-data slopes in Fig 4 (do not compare them directly). Single replicates are noisy (slope SD 2.1-2.8, pooled R2 < 0.08), worth a clause in the caption
-- [x] S7 caption: MXL no longer positive (rho -0.23, n.s.)
-- [ ] S8 Results/Discussion (caption done): "negatively correlated in all populations" no longer holds for MXL (rho 0.11, n.s.)
+- [ ] Fig 6 / S11 framing: the multiple-donor simulations are framed as explaining MXL's lack of a positive correlation; revisit now that MXL is weakly positive. New Fig 6 mean slopes over 1000 replicates (+- SE): standard 0.35 +- 0.07, one donor 5.73 +- 0.09, two donors 2.67 +- 0.08, six donors 0.71 +- 0.07. Note: simulated IBD is a total over the 99 other haploid samples, not IBD_bar_i, so these slopes are not on the same scale as the real-data slopes in Fig 4 (do not compare them directly). Single replicates are noisy (slope SD 2.1-2.8, pooled R2 < 0.08), worth a clause in the caption
+- [x] S8 caption: MXL no longer positive (rho -0.23, n.s.)
+- [ ] S9 Results/Discussion (caption done): "negatively correlated in all populations" no longer holds for MXL (rho 0.11, n.s.)
 - [ ] Fig 3 Results: "MXL has the least amount of IBD sharing of all four admixed groups" no longer holds; PEL is lowest (mean cM per haplotype pair: PEL 0.28, MXL 0.33, CLM 3.67, PUR 5.14)
 - [ ] Fig 3 Discussion: "PEL shows levels most similar to those observed in East Asian populations" doesn't really hold; PEL (0.28) is as close to European (GBR 0.29, CEU 0.24) as to East Asian populations (CDX 0.35, CHS 0.22)
 - [ ] Fig 3 Results/Discussion: PUR and CLM are now above FIN (2.80), not "comparable"/"more similar" to it
 - [ ] Fig 3: "IBD and archaic sharing are not correlated": state the test (Spearman rho -0.37, p = 0.12 across 19 populations; Pearson p = 0.047, driven by PUR and CLM)
-- [x] S9 figure: re-upload (now drawn with the notebook's seaborn code: density per log10 unit, unfilled; the old version used density per linear unit, which pushed the peaks one to two decades left). Caption: histograms show only pairs with non-zero ratios; y axis is density per log10 unit, each ancestry normalized separately
-- [x] Re-upload Fig 4, S7 and S8 (confidence band restored to the notebook formula, t x residual SD; no star in titles)
-- [x] S9 caption: nearly done (example now 53.4%, letters dropped, non-zero pairs, axes). Left: decide whether to switch the y axis to proportion of pairs per bin (`stat="probability"`, same shapes, easier caption) or keep density per log10 unit; fix `log$_10$` -> `log$_{10}$`; move the no-IBD-anywhere sentence next to the table sentence
-- [ ] S9 Results: the EUR < AMR < AFR gradient in pairs with no IBD is gone (now within 1-3 points in every population); "shared African ancestry contains fewer IBD segments more often" still holds but only slightly. Higher EUR ratio in CLM/PUR than MXL/PEL still holds (mean 0.0017-0.0021 vs 0.00016-0.00017)
-- [ ] S9: pairs with zero IBD on shared ancestry are almost all pairs with no IBD anywhere (no IBD anywhere / EUR / AMR / AFR: CLM 53.2 / 53.4 / 53.4 / 55.4%, MXL 92.1 / 92.6 / 92.2 / 93.5%, PEL 92.1 / 93.5 / 92.1 / 95.1%, PUR 32.8 / 33.2 / 33.2 / 35.0%), so the zero fractions reflect overall IBD sharing, not ancestry; the non-zero ratio histogram is the ancestry comparison. (S9 checked: 30 pairs each in CLM/MXL/PEL recomputed by hand match exactly; same pairs as Fig 3.)
-- [ ] S9 key result (numbers from Nov 30): CLM and PUR have more IBD than MXL and PEL on every ancestry, not specifically European. Pairs with any IBD: CLM 45-47%, PUR 65-67%, MXL 7-8%, PEL 5-8% (same across ancestries). Median non-zero ratio, EUR / AMR / AFR (x10^-3): CLM 2.6 / 2.7 / 4.7, PUR 2.3 / 4.5 / 3.0, MXL 1.0 / 1.1 / 2.3, PEL 0.8 / 0.8 / 2.6. So S9 does not support a European-specific excess; consistent with a population-wide (post-admixture) effect in CLM/PUR, which bears on Referee 2's 'bottlenecks in the Americas' point. Reframe S9 Results and Discussion; note LAI noise biases toward no ancestry difference
-- [ ] S9 Discussion: "CLM and PUR distribution is bimodal ... wider distribution for MXL" is not visible in the new figure
-- [ ] S9 / limitations: the joint-caller local ancestry switches every few 300-SNP windows (~1,350 switches per haplotype on chr10 vs ~10-30 expected), so ancestry at a given position on a given haplotype is noisy; affects S9 most (and Fig 2 / reviewer analysis), not ancestry proportions
+- [x] S10 figure: re-upload (now drawn with the notebook's seaborn code: density per log10 unit, unfilled; the old version used density per linear unit, which pushed the peaks one to two decades left). Caption: histograms show only pairs with non-zero ratios; y axis is density per log10 unit, each ancestry normalized separately
+- [x] Re-upload Fig 4, S8 and S9 (confidence band restored to the notebook formula, t x residual SD; no star in titles)
+- [x] S10 caption: nearly done (example now 53.4%, letters dropped, non-zero pairs, axes). Left: decide whether to switch the y axis to proportion of pairs per bin (`stat="probability"`, same shapes, easier caption) or keep density per log10 unit; fix `log$_10$` -> `log$_{10}$`; move the no-IBD-anywhere sentence next to the table sentence
+- [ ] S10 Results: the EUR < AMR < AFR gradient in pairs with no IBD is gone (now within 1-3 points in every population); "shared African ancestry contains fewer IBD segments more often" still holds but only slightly. Higher EUR ratio in CLM/PUR than MXL/PEL still holds (mean 0.0017-0.0021 vs 0.00016-0.00017)
+- [ ] S10: pairs with zero IBD on shared ancestry are almost all pairs with no IBD anywhere (no IBD anywhere / EUR / AMR / AFR: CLM 53.2 / 53.4 / 53.4 / 55.4%, MXL 92.1 / 92.6 / 92.2 / 93.5%, PEL 92.1 / 93.5 / 92.1 / 95.1%, PUR 32.8 / 33.2 / 33.2 / 35.0%), so the zero fractions reflect overall IBD sharing, not ancestry; the non-zero ratio histogram is the ancestry comparison. (S10 checked: 30 pairs each in CLM/MXL/PEL recomputed by hand match exactly; same pairs as Fig 3.)
+- [ ] S10 key result (numbers from Nov 30): CLM and PUR have more IBD than MXL and PEL on every ancestry, not specifically European. Pairs with any IBD: CLM 45-47%, PUR 65-67%, MXL 7-8%, PEL 5-8% (same across ancestries). Median non-zero ratio, EUR / AMR / AFR (x10^-3): CLM 2.6 / 2.7 / 4.7, PUR 2.3 / 4.5 / 3.0, MXL 1.0 / 1.1 / 2.3, PEL 0.8 / 0.8 / 2.6. So S10 does not support a European-specific excess; consistent with a population-wide (post-admixture) effect in CLM/PUR, which bears on Referee 2's 'bottlenecks in the Americas' point. Reframe S10 Results and Discussion; note LAI noise biases toward no ancestry difference
+- [ ] S10 Discussion: "CLM and PUR distribution is bimodal ... wider distribution for MXL" is not visible in the new figure
+- [ ] S10 / limitations: the joint-caller local ancestry switches every few 300-SNP windows (~1,350 switches per haplotype on chr10 vs ~10-30 expected), so ancestry at a given position on a given haplotype is noisy; affects S10 most (and Fig 2 / reviewer analysis), not ancestry proportions
 - [ ] S5 Results: text says only "CLM and PUR have slightly more elevated levels of IBD than MXL and PEL"; add the test result (all four admixed populations > IBS: CLM, PUR p < 0.001; MXL p = 0.004; PEL p = 0.006, Holm)
-- [ ] Results on S6 (standard model does not reproduce real IBD differences) and on simulated PEL in S10, once reruns are in
+- [ ] Results on S7 (standard model does not reproduce real IBD differences) and on simulated PEL in S11, once reruns are in
 
 ## 5. Methods and captions
 
 - [x] IBD methods: describe pileup masking (100 kb bins above 3x median coverage; segment removal and trimming as in Guo et al. 2024) and report the hap-ibd version: 1.0 (15Jun23.92f), default parameters (min-seed 2.0, min-extend 1.0, min-output 2.0 cM, max-gap 1000 bp, min-markers 100, min-mac 2), HapMap GRCh38 PLINK maps linked from the hap-ibd README; results stable from 3x to 30x masking thresholds, and the chr10 pileup appears in all 26 populations
 - [x] Methods: KING was run with `--unrelated --degree 3` (KING 2.3.2, LD-pruned SNPs from the hap-ibd input), so the unrelated set has no relatives up to **third** degree; the text says "no first or second degree relatives"
-- [x] Simulation methods: say Fig 6 / S10 use total IBD each haploid sample shares with the other 99 over 50 Mb (not averaged); real-data IBD_bar_i is now defined per individual in the IBD Methods
+- [x] Simulation methods: say Fig 6 / S11 use total IBD each haploid sample shares with the other 99 over 50 Mb (not averaged); real-data IBD_bar_i is now defined per individual in the IBD Methods
 - [x] Simulation methods: IBD from tskit with touching pieces joined into tracts of at least 2 cM, shared ancestors within 500 generations; admixture proportions from merged (non-overlapping) tracts
-- [x] Clarify where the whole set vs the KING unrelated set is used, with sample sizes: Fig 2 and Table 1 use everyone with LAI calls (CLM 132, MXL 97, PEL 89, PUR 139); IBD analyses use KING unrelated individuals (Fig 4/S7/S8, with LAI: CLM 94, MXL 62, PEL 52, PUR 104)
+- [x] Clarify where the whole set vs the KING unrelated set is used, with sample sizes: Fig 2 and Table 1 use everyone with LAI calls (CLM 132, MXL 97, PEL 89, PUR 139); IBD analyses use KING unrelated individuals (Fig 4/S8/S9, with LAI: CLM 94, MXL 62, PEL 52, PUR 104)
 - [x] Table 1: European admixture comes from the joint-caller LAI calls while shared Neanderthal ancestry comes from hmmix; resolve or state clearly
 - [x] Methods: resolve the note to Jazeps on PEL counts (89 admixed PEL = 122 total - 33 used as the Indigenous American reference panel)
-- [x] Replicate counts in captions: S10 done; S4 says 100 (now 1000); check Fig 6; S6 says 1000 (correct)
-- [x] S5 and S6 captions: boxes, whiskers, haplotype pairs, zero pairs, tables
-- [x] S10 caption: add that the y axis is each haploid genome's total IBD with the other 99, over a 50 Mb region (label now just cM); Fig 6 caption done. Re-upload Fig 6 (new across-replicate band, job running) and S10 after --replot for the new label
+- [x] Replicate counts in captions: S11 done; S4 says 100 (now 1000); check Fig 6; S7 says 1000 (correct)
+- [x] S5 and S7 captions: boxes, whiskers, haplotype pairs, zero pairs, tables
+- [x] S11 caption: add that the y axis is each haploid genome's total IBD with the other 99, over a 50 Mb region (label now just cM); Fig 6 caption done. Re-upload Fig 6 (new across-replicate band, job running) and S11 after --replot for the new label
 - [x] Fix cross-references: `Figure 3\ref{archaic_share_ibd}` prints "Figure 3 3" (Methods and Results); Discussion `Figure 3\label{archaic_share_ibd}` (\label should be \ref); Discussion sentence on EUR admixture vs IBD cites `\ref{eur_amr_recovered}` (Fig 2) instead of Fig 4
 
 ## 6. Checks
@@ -91,19 +91,19 @@ unique by background, S2 masked regions, S3 unrelated individuals.
 ## 8. Reviewer comments still open (response letter + text)
 
 Referee 1
-- [ ] IBD segment-length distribution (Referee 1): figure made (`figure_code/figS_ibd_segment_lengths/01_segment_lengths.py`; run as a job, upload `ibd_segment_lengths.png`). Still to do: caption (each segment counted on its own, unlike S5; same filtered segments as the other IBD analyses; minimum 2 cM); cite it in the Results or Discussion with the median/90th-percentile lengths from `ibd_segment_lengths_summary.csv` to frame the timescale of the IBD (long segments = recent common ancestors, possibly after admixture); write the response
+- [ ] IBD segment-length distribution (Referee 1): figure and caption done (S6). Still to do: cite it in the Results or Discussion with the median/90th-percentile lengths from `ibd_segment_lengths_summary.csv` to frame the timescale of the IBD (long segments = recent common ancestors, possibly after admixture); write the response
 - [ ] PEL is both an analysed population and the Indigenous reference (33 reference / 89 targets), and IBS is the European reference and the proxy source: add a couple of lines in Methods/Discussion; response still says "Need to ask Jazeps"
 - [ ] European-only PCA limits (chromosome 1 only, masking affects dispersion, projection): soften the Results/Discussion claim that PCA shows MXL/PEL have more diverse European sources; write response
 - [ ] "European populations carry a more diverse set of archaic segments than Indigenous populations" is still in the Discussion; soften as promised in the response
 - [ ] African "largely unrelated or separated from relatives": check the Discussion wording is softened to match the response
 - [ ] Correlation as evidence of source relatedness: alternatives (recent structure, assortative mating, admixture timing, continued gene flow) in the Discussion; check it is done (response says "expand on the conclusion")
-- [ ] Minor: one label for Indigenous American ancestry everywhere (figures done: Fig 2, S4 and S9 legends now say Indigenous; still check text and captions); affiliation numbers (three are numbered 2 in main.tex) and countries; "Colombians from Medellin, Colombia" spelling; "analyses.."; reference 31 "Identity-by-Descent"; "individuals(Figure S7)" spacing; "within-popuation" (gone from the new Fig 3)
+- [ ] Minor: one label for Indigenous American ancestry everywhere (figures done: Fig 2, S4 and S10 legends now say Indigenous; still check text and captions); affiliation numbers (three are numbered 2 in main.tex) and countries; "Colombians from Medellin, Colombia" spelling; "analyses.."; reference 31 "Identity-by-Descent"; "individuals(Figure S8)" spacing; "within-popuation" (gone from the new Fig 3)
 - [ ] Fig 5 font size (Jazeps; or say in the response that it was left as is)
 
 Referee 2
 - [ ] Sex-biased admixture not modelled: response undecided; at minimum say it is outside scope and why
-- [ ] Bottlenecks in the Americas not evaluated: response undecided. S9 result (excess IBD on all ancestries in CLM/PUR) is relevant evidence; use it in the response and Discussion
-- [ ] Simulated IBD boxplots (now S6) questions: similarity across populations expected?, within-population variance, significance (done: Wilcoxon + Holm in caption), what each point is (done in caption). Still need the explanation of similarity and variance, and the response (currently ***TODO***)
+- [ ] Bottlenecks in the Americas not evaluated: response undecided. S10 result (excess IBD on all ancestries in CLM/PUR) is relevant evidence; use it in the response and Discussion
+- [ ] Simulated IBD boxplots (now S7) questions: similarity across populations expected?, within-population variance, significance (done: Wilcoxon + Holm in caption), what each point is (done in caption). Still need the explanation of similarity and variance, and the response (currently ***TODO***)
 - [ ] Shared/unique across populations (UpSet, S3) and across ancestry backgrounds (Table S1): done; write the responses (currently notes)
 - [ ] Code availability: add a data/code availability statement with the GitHub link; response currently "working on this"
 - [ ] Genome build, masks, maps (LD-based), post hoc filtering: done in Methods; write the response
