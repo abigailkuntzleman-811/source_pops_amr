@@ -58,7 +58,7 @@ Tables: S1 shared vs unique by background, S2 masked regions, S3 unrelated indiv
 - [ ] S10 key result (numbers from Nov 30): CLM and PUR have more IBD than MXL and PEL on every ancestry, not specifically European. Pairs with any IBD: CLM 45-47%, PUR 65-67%, MXL 7-8%, PEL 5-8% (same across ancestries). Median non-zero ratio, EUR / AMR / AFR (x10^-3): CLM 2.6 / 2.7 / 4.7, PUR 2.3 / 4.5 / 3.0, MXL 1.0 / 1.1 / 2.3, PEL 0.8 / 0.8 / 2.6. So S10 does not support a European-specific excess; consistent with a population-wide (post-admixture) effect in CLM/PUR, which bears on Referee 2's 'bottlenecks in the Americas' point. Reframe S10 Results and Discussion; note LAI noise biases toward no ancestry difference
 - [ ] S10 Discussion: "CLM and PUR distribution is bimodal ... wider distribution for MXL" is not visible in the new figure
 - [ ] S10 / limitations: the joint-caller local ancestry switches every few 300-SNP windows (~1,350 switches per haplotype on chr10 vs ~10-30 expected), so ancestry at a given position on a given haplotype is noisy; affects S10 most (and Fig 2 / reviewer analysis), not ancestry proportions
-- [ ] S6 Results: text says only "CLM and PUR have slightly more elevated levels of IBD than MXL and PEL"; add the test result (all four admixed populations > IBS: CLM, PUR p < 0.001; MXL p = 0.004; PEL p = 0.006, Holm)
+- [x] S6 Results: text says only "CLM and PUR have slightly more elevated levels of IBD than MXL and PEL"; add the test result (all four admixed populations > IBS: CLM, PUR p < 0.001; MXL p = 0.004; PEL p = 0.006, Holm)
 - [ ] Results on S7 (standard model does not reproduce real IBD differences) and on simulated PEL in S11, once reruns are in
 
 ## 5. Methods and captions
