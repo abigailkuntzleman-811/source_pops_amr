@@ -91,7 +91,7 @@ unique by background, S2 masked regions, S3 unrelated individuals.
 ## 8. Reviewer comments still open (response letter + text)
 
 Referee 1
-- [ ] IBD segment-length distribution and minimum length: response says "We include a distribution of IBD segments ***todo***". Needs a supplementary figure or summary (length distribution of masked segments per population) and a sentence framing IBD timescale (>= 2 cM, recent generations, may reflect post-admixture processes)
+- [ ] IBD segment-length distribution (Referee 1): figure made (`figure_code/figS_ibd_segment_lengths/01_segment_lengths.py`; run as a job, upload `ibd_segment_lengths.png`). Still to do: caption (each segment counted on its own, unlike S5; same filtered segments as the other IBD analyses; minimum 2 cM); cite it in the Results or Discussion with the median/90th-percentile lengths from `ibd_segment_lengths_summary.csv` to frame the timescale of the IBD (long segments = recent common ancestors, possibly after admixture); write the response
 - [ ] PEL is both an analysed population and the Indigenous reference (33 reference / 89 targets), and IBS is the European reference and the proxy source: add a couple of lines in Methods/Discussion; response still says "Need to ask Jazeps"
 - [ ] European-only PCA limits (chromosome 1 only, masking affects dispersion, projection): soften the Results/Discussion claim that PCA shows MXL/PEL have more diverse European sources; write response
 - [ ] "European populations carry a more diverse set of archaic segments than Indigenous populations" is still in the Discussion; soften as promised in the response
