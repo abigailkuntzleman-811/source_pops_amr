@@ -551,3 +551,13 @@ Abigail Kuntzleman — questions welcome via the Issues tab.
 | `checks/check_fig3_fig4.py` | Fig 3 / S4 per-pair IBD and means; Fig 4 / S6 / S8 IBD_bar_i, ancestry proportions, regression stats | `sbatch -J check_fig3_fig4 run.script checks/check_fig3_fig4.py` |
 | `checks/check_fig2.py` | Fig 2 curves at x = 1, 2, 5, 10, n/2, n | `sbatch -J check_fig2 run.script checks/check_fig2.py` |
 | `checks/check_table1_s7.py` | Table 1 shared archaic column; S7 old vs new ratio summaries | `python checks/check_table1_s7.py` |
+
+## IBD segment lengths (supplementary, Referee 1)
+
+`figure_code/figS_ibd_segment_lengths/01_segment_lengths.py` histograms the length of every IBD segment
+within each admixed population (same segments as Figure 3 / S5: pileup-masked, KING unrelated, same
+population, different individuals) and writes `ibd_segment_lengths.png` and
+`ibd_segment_lengths_summary.csv` (n, median, mean, 90th percentile, max, % over 10 cM).
+
+    sbatch -J ibd_lengths run.script figure_code/figS_ibd_segment_lengths/01_segment_lengths.py
+
