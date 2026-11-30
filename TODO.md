@@ -131,3 +131,12 @@ Referee 2
 - [ ] Intro last paragraph: "bottlenecks ... influences" -> influence; "ancestry-specific IBD sharing" -> the correlation between European ancestry and IBD
 - [ ] SmartPCA Methods: PEL = 160 haplotypes, but 89 targets x 2 - 17 = 161 (every other population is exactly 2 x individuals); check with Jazeps or the PCA input
 - [ ] Data section: "Southern Han Chinese (CHS)" missing ", China"
+
+## 10. Discussion (in progress, Nov 30)
+
+- [x] Archaic arc rewritten (results, interpretation, Witt 2022 comparison, Denisovan, African-admixture caveat). Delete the old "To determine more specifically whether European segments..." paragraph, then tick the reviewer item on softening "European populations carry a more diverse set"
+- [ ] Archaic arc, optional: Witt 2023 contrast (amount vs diversity); implications sentence (archaic variant frequencies in admixed samples depend on local ancestry; Witt 2023's PBS scan used whole-population frequencies; Mendoza-Revilla 2022 would need adding to the bib); local-ancestry errors make Table S1 conservative
+- [ ] Relatedness arc: rewrite to mirror the archaic arc. Outdated now: PUR/CLM "comparable to FIN" (above it), MXL/PEL superpopulation comparisons (drop), "positive in CLM and PUR but not MXL and PEL", African "across all" + "largely unrelated", "donor bottlenecks we do not model" (we do model one; not its strength or a post-admixture bottleneck). Missing: S10 and the two non-exclusive explanations
+- [ ] Relatedness arc answer to the Intro question: relatedness reflects both the admixed populations' own founding history (excess on all ancestries, S10; Browning, Mooney) and relatedness of the European donor (Fig 4 correlation, strongest in CLM; donor sims sufficient; multiple donors weaken, MXL). Keep balanced, don't make the bottleneck sound minor
+- [ ] Relatedness caveats: ancestry proportions sum to one (S8/S9 not separable); PCA dispersion tracks European proportion; PUR tight cluster but weak rho; donor size arbitrary; no post-admixture bottleneck simulated (offer as future work / if a reviewer asks); timing differences (Medina-Muñoz); S10 alternatives: all sources small at founding (indistinguishable from after admixture), and sampling of distant cousins beyond KING degree 3
+- [ ] Closing: reference panel proxies (IBS European reference and proxy source; PEL Indigenous reference and analysed population), four populations only, non-European sources (reviewer), sex bias
