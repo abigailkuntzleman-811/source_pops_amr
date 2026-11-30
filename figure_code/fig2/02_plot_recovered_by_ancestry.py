@@ -39,6 +39,8 @@ COLORS = {
 
 # Marker per continental ancestry, in the order they appear in the legend.
 MARKERS = {"EUR": "o", "AMR": "^", "AFR": "s"}
+# Names shown in the legend (the paper uses "Indigenous", not "AMR", for this ancestry).
+ANCESTRY_NAMES = {"EUR": "European", "AMR": "Indigenous", "AFR": "African"}
 
 
 def read_curve(path: Path):
@@ -82,7 +84,7 @@ def main() -> None:
             x, y = read_curve(path)
             handle = plt.scatter(x, y, color=COLORS[pop],
                                  marker=MARKERS[ancestry], s=40, alpha=0.9,
-                                 label=f"{pop} ({ancestry})")
+                                 label=f"{pop} ({ANCESTRY_NAMES[ancestry]})")
             handles_by_ancestry[ancestry].append(handle)
 
     if missing:

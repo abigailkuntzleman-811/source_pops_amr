@@ -89,7 +89,7 @@ def main():
     d = SIM_DIR / args.scenario / "admix_csvs"
 
     plt.figure(figsize=(8, 6))
-    for background, ls, suffix in (("eur", "-", " (EUR)"), ("amr", "--", " (AMR)")):
+    for background, ls, suffix in (("eur", "-", " (European)"), ("amr", "--", " (Indigenous)")):
         for pop in POPS:
             ys = []
             for rep in range(1, args.reps + 1):
