@@ -112,7 +112,7 @@ def main():
     ax.set_xlim(0.4, 4.9)
     ax.set_ylabel("Mean IBD (cM) per pair, all pairs", fontsize=15)
     ax.legend(handles=[Patch(facecolor=c, edgecolor="black", label=m) for m, c in MODEL_COLORS.items()],
-              fontsize=12, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False)
+              fontsize=12, loc="upper center", ncol=2)
     for a in (ax_a, ax):
         if a is not None:
             a.tick_params(axis="y", labelsize=12)
