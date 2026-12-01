@@ -106,7 +106,7 @@ def main():
         ax_a = None
     boxes(ax, data, pos, cols)
     ax.axhline(ibs_mean, color=IBS_COLOR, linestyle="--", linewidth=1.5)
-    ax.text(4.55, ibs_mean, " IBS", color=IBS_COLOR, va="center", fontsize=13)
+    ax.text(4.88, ibs_mean, "IBS", color=IBS_COLOR, ha="right", va="bottom", fontsize=13)
     ax.set_xticks(range(1, len(ADMIXED) + 1))
     ax.set_xticklabels(ADMIXED, fontsize=15)
     ax.set_xlim(0.4, 4.9)
