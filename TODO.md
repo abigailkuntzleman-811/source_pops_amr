@@ -150,3 +150,30 @@ Figure made (`06_plot_standard_vs_donor_boxplots.py`, `IBD_simmed_mean_standard_
 - [ ] Relatedness arc answer to the Intro question: relatedness reflects both the admixed populations' own founding history (excess on all ancestries, S10; Browning, Mooney) and relatedness of the European donor (Fig 4 correlation, strongest in CLM; donor sims sufficient; multiple donors weaken, MXL). Keep balanced, don't make the bottleneck sound minor
 - [ ] Relatedness caveats: ancestry proportions sum to one (S8/S9 not separable); PCA dispersion tracks European proportion; PUR tight cluster but weak rho; donor size arbitrary; no post-admixture bottleneck simulated (offer as future work / if a reviewer asks); timing differences (Medina-Muñoz); S10 alternatives: all sources small at founding (indistinguishable from after admixture), and sampling of distant cousins beyond KING degree 3
 - [ ] Closing: reference panel proxies (IBS European reference and proxy source; PEL Indigenous reference and analysed population), four populations only, non-European sources (reviewer), sex bias
+
+## 12. Cross-check of manuscript vs response letter (Dec 1)
+
+### 12a. Response letter quotes text that is no longer in the paper
+- [ ] R2 Figure 2 response quotes "...yet ultimately recovers more archaic ancestry from the European segments across the entire population". Paper now says PEL "recovers approximately the same amount of archaic ancestry from European and Indigenous ancestry segments". Update the response quote and the claim
+- [ ] R2 readability response quotes "In addition to influencing archaic diversity, we aim to determine how donor population relatedness influences admixed relatedness" and names a section "Donor population relatedness..." -- both gone (section is now "Relatedness in admixed populations varies with continental ancestry proportions")
+- [ ] R2 readability response quotes "The absence of this relationship in MXL and PEL may be due to lower levels of relatedness in the source donor European populations..." -- gone, and MXL is now significantly positive. Section is now "MXL and PEL may derive European ancestry from more varied sources"
+- [ ] R1 alternative-explanations response quotes a sentence ending "...or varying strengths of bottlenecks in European donors may influence the diversity of European ancestry in the admixed populations". Paper ends "...may influence how IBD is correlated with European admixture proportions in admixed populations" and drops the bottleneck-strength clause
+- [ ] R1 selection response quotes "the patterns that"; paper says "the pattern that" (verbatim quote, trivial but fix)
+- [ ] R1 archaic-diversity response cites "Figure S3" for simulated ground-truth recovered archaic ancestry; it is now S4 (S3 is HMMix recovered)
+
+### 12b. Unsupported or contradictory claims in the paper
+- [ ] ABSTRACT (highest priority): still says "no significant correlation in Mexicans and a weak negative trend in Peruvians" (now MXL rho 0.26 p=0.038 significant; PEL rho -0.07 n.s.) and "positive correlation ... in Puerto Rican and Colombian groups" (now CLM strong, MXL and PUR weak). Also uses "Mexicans"/"Peruvians" -- the one place R2's descriptor request is unfixed, though response 123 claims it is fixed. Add the bottleneck-around-admixture finding
+- [ ] Figure 2 caption says "For all populations, more archaic ancestry can be recovered from the European segments ... at the highest sample size"; Results says PEL approximately equal. Caption must match the text (this is the figure R2 asked about)
+- [ ] Intro last paragraph still contains, verbatim, the sentence R1 quoted against the paper: "Finally, we use simulations to understand how bottlenecks in the European source population influences ancestry-specific IBD sharing" (also "influences" -> influence; "ancestry-specific IBD sharing" is not what the simulations measure)
+- [ ] S10 Methods still the old per-pair ratio excluding 0-IBD pairs; Results now describes the pooled version (see section 9)
+- [ ] Heading "Identity-by-descent varies in admixed American populations and across continental segments": drop "and across continental segments" (see section 9)
+
+### 12c. Reviewer points not fully closed
+- [ ] R1 PEL/IBS dual role: Methods state the proxies but nothing reconciles the dual role in the Discussion (PEL is both Indigenous reference and analysed population; IBS is both European reference panel and proxy source). This is the reference-panel caveat for the Discussion close
+- [ ] R1 PCA: Results caveat is in, but R1 also asked to frame it as descriptive and note the reference panel cannot represent historical European sources ("consistent with greater dispersion relative to the available 1000 Genomes European reference panel")
+- [ ] R2 limitations: response promises an expanded section distinguishing tested vs untested processes; the current closing paragraph is three sentences. Add "we did not model a post-admixture bottleneck in our simulations" here or at the end of the preceding paragraph
+- [ ] R2 abbreviations: "identical-by-descent" (Intro, twice) vs "identity-by-descent" (abstract, Results). Use identity-by-descent, define once
+- [ ] R2 figure descriptors: response says "first two figures"; Figure 1 has superpopulations only (R2 explicitly excused Figure 1, so substance is fine -- just reword the response)
+
+### 12d. Verified fixed (no action)
+Affiliations 1-4 with countries; Colombia spelling; "analyses.."; "individuals(Figure S7)"; "within-popuation"; reference 31; GitHub link; genome build; unadmixed PEL citation; LD-based HapMap maps; masking; sex-bias removed from Intro and Discussion; duplicate S10 paragraph deleted; "more diverse set of archaic segments" survives only inside the comment block. Supplement numbering matches responses for S2, S5, S7, S8, S9, S10.
