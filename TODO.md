@@ -5,7 +5,7 @@ Grouped by kind of work. Figures come first because the text depends on them.
 Figure numbers follow the current manuscript: S1 demographic models, S2 UpSet,
 S3 HMMix recovered, S4 simulated recovered, S5 IBD segment lengths, S6 real IBD
 boxplots, S7 simulated IBD boxplots, S8 Indigenous ancestry vs IBD, S9 African
-ancestry vs IBD, S10 ancestry-aware IBD ratios, S11 simulated mean IBD standard vs single donor (new, Dec 1), S12 simulated donor vs standard slopes.
+ancestry vs IBD, S10 ancestry-aware IBD ratios, S11 simulated donor vs standard slopes.
 Tables: S1 shared vs unique by background, S2 masked regions, S3 unrelated individuals.
 
 ## 1. Regenerate figures
@@ -132,7 +132,10 @@ Referee 2
 - [ ] SmartPCA Methods: PEL = 160 haplotypes, but 89 targets x 2 - 17 = 161 (every other population is exactly 2 x individuals); check with Jazeps or the PCA input
 - [ ] Data section: "Southern Han Chinese (CHS)" missing ", China"
 
-## 11. New S11: simulated mean IBD, standard vs single donor (Dec 1)
+## 11. DEFERRED (Dec 1, for time): simulated mean IBD, standard vs single donor
+
+Figure made (`06_plot_standard_vs_donor_boxplots.py`, `IBD_simmed_mean_standard_vs_donor.png`) but not in this submission; keep for a reviewer request. Items below only if it is added back.
+
 
 - [ ] Run `python figure_code/fig6/06_plot_standard_vs_donor_boxplots.py` (replot only, seconds), copy `IBD_simmed_mean_standard_vs_donor.png` to the figures folder, add to the supplement before the slope figure (old S11 becomes S12)
 - [ ] Caption: mean IBD per pair across all pairs (zeros included), one value per replicate; dashed line simulated IBS (reused from the standard runs, so Mann-Whitney against IBS); 1,000 replicates, 50 Mb haploid genomes
